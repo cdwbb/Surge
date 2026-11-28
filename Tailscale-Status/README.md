@@ -5,7 +5,7 @@ Surge 通用脚本面板，用于查看 Tailnet 设备状态并通过 Surge 策�
 ## 文件
 
 - `tailscale-status.sgmodule`：模块配置文件，包含参数、脚本调用和 Panel 设置。
-- `tailscale-status.js`：查询 Tailscale API、整理设备状态并探测设备 HTTP 端口。
+- `tailscale-status.js`：查询 Tailscale API、整理设备状态并探测设备 HTTP 端口；模块通过 GitHub Raw 地址远程加载该脚本。
 
 ## 导入
 
@@ -28,7 +28,7 @@ https://raw.githubusercontent.com/cdwbb/Surge/main/Tailscale-Status/tailscale-st
 
 ## 面板
 
-面板刷新间隔为 60 秒。在线设备会尝试 HTTP 探测；设备端口映射可覆盖默认探测端口。面板显示在线数量、设备状态、IP、完整设备名和探测延迟，并在设备 Key 临近到期时提示。
+脚本由 GitHub Raw 远程加载，脚本更新检查间隔为 86400 秒（24 小时）；面板刷新间隔为 60 秒。在线设备会尝试 HTTP 探测；设备端口映射可覆盖默认探测端口。面板显示在线数量、设备状态、IP、完整设备名和探测延迟，并在设备 Key 临近到期时提示。
 
 ## 注意事项
 
