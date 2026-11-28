@@ -70,7 +70,7 @@ function fetchDevices(args) {
     return Promise.all(devices.map(function(d) { return online(d) && ips(d) ? probe(args,ips(d),map[name(d).toLowerCase()] || defPort) : Promise.resolve(null); })).then(function(probes) {
       var count = 0, slowCount = 0, lines = [];
       devices.forEach(function(d,i) {
-        if (i > 0) lines.push("┄┄┄┄┄");
+        if (i > 0) lines.push("┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄");
         var on = online(d), p = probes[i], slowDevice = on && p && p.ok && p.ms >= slow;
         if (on) count++; if (slowDevice) slowCount++;
         lines.push((on ? "🟢 " : "🔴 ") + name(d) + "  " + (!on ? "离线 · " + ago(d.lastSeen) : p && p.ok ? p.ms + " ms" : "可达性未知"));
@@ -83,7 +83,7 @@ function fetchDevices(args) {
         }
       });
       var account = devices.map(function(d) { return d.user || d.owner || d.login || ""; }).filter(Boolean)[0] || "";
-      lines.unshift("┄┄┄┄┄");
+      lines.unshift("┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄");
       lines.unshift("设备 " + devices.length + "  ·  在线 " + count + "  ·  离线 " + (devices.length-count));
       if (account) lines.unshift("账户 " + account);
       var style = count < devices.length || slowCount ? "info" : "good";
