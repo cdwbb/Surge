@@ -127,11 +127,9 @@ async function fetchDevices(args) {
     if (on) onlineCount++;
     if (isSlow) slowCount++;
 
-    const dot = !on ? "▫" : isSlow ? "◦" : "▪";
-    const status = !on ? "离线 " + ago(d.lastSeen) : pr && pr.ok ? pr.ms + " ms" : "可达性未知";
-    const fqdn = d.name || "";
-    const host = fqdn.indexOf(".") > -1 ? fqdn.split(".")[0] : fqdn;
-    let line2 = "  " + (ipv4(d) || "无 IP") + (host ? "  ·  " + host : "");
+    const dot = on ? "🟢" : "🔴";
+    const status = !on ? "离线 · " + ago(d.lastSeen) : pr && pr.ok ? pr.ms + " ms" : "可达性未知";
+    let line2 = "  " + (ipv4(d) || "无 IP") + (d.name ? " · " + d.name : "");
     if (!d.keyExpiryDisabled && d.expires) {
       const days = Math.ceil((Date.parse(d.expires) - Date.now()) / 86400000);
       if (days <= 14) line2 += "  ⚠ Key " + (days <= 0 ? "过期" : days + "天");
@@ -142,8 +140,8 @@ async function fetchDevices(args) {
 
   lines.unshift("设备 " + devices.length + "  ·  在线 " + onlineCount + "  ·  离线 " + (devices.length - onlineCount));
 
-  const style = onlineCount === 0 ? "alert" : onlineCount < devices.length || slowCount ? "info" : "good";
-  const color = { alert: "#FF3B30", info: "#007AFF", good: "#34C759" }[style];
+  const style = onlineCount < devices.length || slowCount ? "info" : "good";
+  const color = { info: "#007AFF", good: "#34C759" }[style];
   $done({ title: "Tailscale Status", content: lines.join("\n"), style, icon: "globe", "icon-color": color });
 })().catch((e) =>
   $done({ title: "Tailscale Status", content: String((e && e.message) || e), style: "error", icon: "globe", "icon-color": "#FF3B30" })
