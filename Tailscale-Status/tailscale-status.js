@@ -121,6 +121,7 @@ async function fetchDevices(args) {
   let onlineCount = 0, slowCount = 0;
   const lines = [];
   devices.forEach((d, i) => {
+    if (i > 0) lines.push("---");
     const on = isOnline(d);
     const pr = results[i];
     const isSlow = on && pr && pr.ok && pr.ms >= slow;
@@ -147,7 +148,7 @@ async function fetchDevices(args) {
   });
 
   const accountUser = devices.map((d) => d.user || d.owner || d.login || "").find(Boolean) || "";
-  lines.unshift("设备 " + devices.length + "  ·  在线 " + onlineCount + "  ·  离线 " + (devices.length - onlineCount));
+  lines.unshift("---");\n  lines.unshift("设备 " + devices.length + "  ·  在线 " + onlineCount + "  ·  离线 " + (devices.length - onlineCount));
   if (accountUser) lines.unshift("账户 " + accountUser);
 
   const style = onlineCount < devices.length || slowCount ? "info" : "good";
