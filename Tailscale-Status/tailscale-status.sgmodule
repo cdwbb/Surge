@@ -1,7 +1,7 @@
 #!name=Tailscale Status
 #!desc=Surge 面板：显示每台 Tailscale 设备的在线状态、IP、全名和经 Surge 探测的延迟
 #!category=Tools
-#!arguments=api_key:,ts_policy:Tailscale,probe_port:80,probe_map:,slow_ms:200,self_host:surge
+#arguments=api_key,ts_policy:Tailscale,probe_port:80,probe_map,slow_ms:200,self_host:surge
 #!arguments-desc=api_key 填 Tailscale API Key（tskey-api-...）；ts_policy 填 Surge 里 Tailscale 策略的名字；probe_port 是默认探测端口；probe_map 按设备名指定端口，如 vm:8000;nas:5000；slow_ms 是延迟高于多少毫秒标黄点；self_host 是 Surge 自身节点的主机名关键字，用于从列表隐藏
 
 [Script]
