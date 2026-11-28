@@ -5,7 +5,7 @@
 #!arguments-desc=api_key 填 Tailscale API Key（tskey-api-...）；ts_policy 填 Surge 里 Tailscale 策略的名字；probe_port 是默认探测端口；probe_map 按设备名指定端口，如 vm:8000;nas:5000；slow_ms 是延迟高于多少毫秒标黄点；self_host 是 Surge 自身节点的主机名关键字，用于从列表隐藏
 
 [Script]
-tailscale-status = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/cdwbb/Surge/main/Tailscale-Status/tailscale-status.js,script-update-interval=60,argument="key={{{api_key}}}&policy={{{ts_policy}}}&port={{{probe_port}}}&map={{{probe_map}}}&slow={{{slow_ms}}}&self={{{self_host}}}"
+tailscale-status = type=generic,timeout=20,script-path=https://raw.githubusercontent.com/cdwbb/Surge/main/Tailscale-Status/tailscale-status.js?v=19fc4616,script-update-interval=60,argument="key={{{api_key}}}&policy={{{ts_policy}}}&port={{{probe_port}}}&map={{{probe_map}}}&slow={{{slow_ms}}}&self={{{self_host}}}"
 
 [Panel]
 tailscale-status = script-name=tailscale-status,update-interval=60,title="Tailscale Status",content="尚未运行，请点刷新",style=info
