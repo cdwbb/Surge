@@ -129,13 +129,17 @@ async function fetchDevices(args) {
 
     const dot = on ? "🟢" : "🔴";
     const status = !on ? "离线 · " + ago(d.lastSeen) : pr && pr.ok ? pr.ms + " ms" : "可达性未知";
-    let line2 = "  " + (ipv4(d) || "无 IP") + (d.name ? " · " + d.name : "");
+    const line2 = "  " + (ipv4(d) || "无 IP");
+    const line3 = d.name ? "  " + d.name : "";
+    let keyWarning = "";
     if (!d.keyExpiryDisabled && d.expires) {
       const days = Math.ceil((Date.parse(d.expires) - Date.now()) / 86400000);
-      if (days <= 14) line2 += "  ⚠ Key " + (days <= 0 ? "过期" : days + "天");
+      if (days <= 14) keyWarning = "  ⚠ Key " + (days <= 0 ? "过期" : days + "天");
     }
     lines.push(dot + " " + shortName(d) + "  " + status);
     lines.push(line2);
+    if (line3) lines.push(line3);
+    if (keyWarning) lines.push(keyWarning);
   });
 
   lines.unshift("设备 " + devices.length + "  ·  在线 " + onlineCount + "  ·  离线 " + (devices.length - onlineCount));
