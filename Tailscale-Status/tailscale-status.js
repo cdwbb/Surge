@@ -133,16 +133,16 @@ async function fetchDevices(args) {
     const line3 = d.name ? "  " + d.name : "";
     const deviceOS = d.os || d.clientType || d.platform || "未知";
     const deviceUser = d.user || d.owner || d.login || "";
-    const line4 = "  " + deviceOS + (deviceUser ? " · " + deviceUser : "");
     let keyWarning = "";
     if (!d.keyExpiryDisabled && d.expires) {
       const days = Math.ceil((Date.parse(d.expires) - Date.now()) / 86400000);
       if (days <= 14) keyWarning = "  ⚠ Key " + (days <= 0 ? "过期" : days + "天");
     }
     lines.push(dot + " " + shortName(d) + "  " + status);
+    lines.push("  " + deviceOS);
     lines.push(line2);
     if (line3) lines.push(line3);
-    lines.push(line4);
+    if (deviceUser) lines.push("  " + deviceUser);
     if (keyWarning) lines.push(keyWarning);
   });
 
