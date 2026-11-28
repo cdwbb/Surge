@@ -35,6 +35,9 @@ function ago(iso) {
 }
 
 function isOnline(d) {
+  // Tailscale device API exposes online as the authoritative current-state field.
+  if (typeof d.online === "boolean") return d.online;
+  // Compatibility fallback for other response shapes.
   if (typeof d.connectedToControl === "boolean") return d.connectedToControl;
   return !!d.lastSeen && Date.now() - Date.parse(d.lastSeen) < 5 * 60 * 1000;
 }
