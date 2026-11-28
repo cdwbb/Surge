@@ -131,6 +131,9 @@ async function fetchDevices(args) {
     const status = !on ? "离线 · " + ago(d.lastSeen) : pr && pr.ok ? pr.ms + " ms" : "可达性未知";
     const line2 = "  " + (ipv4(d) || "无 IP");
     const line3 = d.name ? "  " + d.name : "";
+    const deviceOS = d.os || d.clientType || d.platform || "未知";
+    const deviceUser = d.user || d.owner || d.login || "";
+    const line4 = "  " + deviceOS + (deviceUser ? " · " + deviceUser : "");
     let keyWarning = "";
     if (!d.keyExpiryDisabled && d.expires) {
       const days = Math.ceil((Date.parse(d.expires) - Date.now()) / 86400000);
@@ -139,6 +142,7 @@ async function fetchDevices(args) {
     lines.push(dot + " " + shortName(d) + "  " + status);
     lines.push(line2);
     if (line3) lines.push(line3);
+    lines.push(line4);
     if (keyWarning) lines.push(keyWarning);
   });
 
