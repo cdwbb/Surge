@@ -142,11 +142,13 @@ async function fetchDevices(args) {
     lines.push("  " + deviceOS);
     lines.push(line2);
     if (line3) lines.push(line3);
-    if (deviceUser) lines.push("  " + deviceUser);
+    // User identity is shown once in the panel header, not repeated per device.
     if (keyWarning) lines.push(keyWarning);
   });
 
+  const accountUser = devices.map((d) => d.user || d.owner || d.login || "").find(Boolean) || "";
   lines.unshift("设备 " + devices.length + "  ·  在线 " + onlineCount + "  ·  离线 " + (devices.length - onlineCount));
+  if (accountUser) lines.unshift("账户 " + accountUser);
 
   const style = onlineCount < devices.length || slowCount ? "info" : "good";
   const color = { info: "#007AFF", good: "#34C759" }[style];
